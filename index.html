@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EQスコア診断ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- スタート画面 -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="eq-logo">
+                    <span class="eq-text">EQ</span>
+                    <div class="pulse-circle"></div>
+                </div>
+            </div>
+            <h1 class="title">EQ診断ツール</h1>
+            <p class="subtitle">あなたの感情知能を測定します</p>
+            <div class="info-box">
+                <p>📊 20問の質問に答えるだけ</p>
+                <p>⏱️ 所要時間: 約5分</p>
+                <p>💡 自己認識力・対人関係力を診断</p>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">診断を始める</button>
+        </div>
+
+        <!-- 質問画面 -->
+        <div id="quiz-screen" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="current-question">1</span> / <span id="total-questions">20</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="category-badge" id="category-badge"></div>
+                <h2 class="question-text" id="question-text"></h2>
+
+                <div class="options-container" id="options-container">
+                    <!-- オプションがここに動的に追加される -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="screen">
+            <div class="result-container">
+                <h1 class="result-title">診断結果</h1>
+
+                <div class="score-circle-container">
+                    <svg class="score-circle" viewBox="0 0 200 200">
+                        <circle class="score-circle-bg" cx="100" cy="100" r="85"></circle>
+                        <circle id="score-circle-progress" class="score-circle-progress" cx="100" cy="100" r="85"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <div class="score-number" id="total-score">0</div>
+                        <div class="score-label">総合スコア</div>
+                    </div>
+                </div>
+
+                <div id="result-description" class="result-description"></div>
+
+                <div class="categories-result">
+                    <h3>カテゴリー別スコア</h3>
+                    <div id="category-scores"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="restartQuiz()">もう一度診断する</button>
+                    <button class="btn btn-primary" onclick="shareResult()">結果をシェア</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
